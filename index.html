@@ -2,178 +2,349 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lower Limb MCQ</title>
-<meta name="theme-color" content="#050b1f">
+<meta name="theme-color" content="#04060f">
+<meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#050b1f;--tx:#eef2ff;--mut:#9aa6cf;--glass:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);
---ok:#2fd08a;--bad:#ff5d6c;--accent:#4f8dff}
+:root{
+--bg:#04060f;--ink:#eef3ff;--dim:#8e9ac2;--dim2:#6b78a1;
+--line:rgba(150,180,255,.13);--line2:rgba(160,190,255,.24);
+--glass:rgba(17,26,52,.55);
+--ok:#3ddc97;--bad:#ff6b7d;--acc:#6aa2ff;
+--safe:env(safe-area-inset-bottom,0px);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-line-height:1.5;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-1;background:
-radial-gradient(720px 520px at 12% 0%,rgba(79,141,255,.30),transparent 62%),
-radial-gradient(620px 480px at 92% 12%,rgba(129,140,248,.26),transparent 62%),
-radial-gradient(680px 520px at 18% 92%,rgba(34,211,238,.18),transparent 62%),
-radial-gradient(560px 440px at 88% 86%,rgba(56,189,248,.22),transparent 62%),var(--bg)}
-.wrap{max-width:780px;margin:0 auto;padding:20px 16px 118px}
-header{padding:26px 0 8px;text-align:center}
-h1{margin:0;font-size:clamp(23px,6vw,32px);font-weight:800;letter-spacing:-.4px;
-background:linear-gradient(92deg,#5b9bff,#38bdf8,#a78bfa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.by{color:var(--mut);font-size:13px;margin-top:5px}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;
-backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 34px rgba(2,8,30,.45)}
-.lbl{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:22px 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:11px}
-.card{position:relative;padding:16px 16px 15px;cursor:pointer;overflow:hidden;transition:.18s;
-background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px)}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
-background:linear-gradient(135deg,var(--h),transparent 68%)}
-.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34)}
-.card:active{transform:scale(.97)}
-.card .nm{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:9px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--h);box-shadow:0 0 12px var(--h);flex:none}
-.card .ct{color:var(--mut);font-size:12.5px;margin-top:5px;padding-left:18px}
-.card.all{background:linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(100deg,#4f8dff,#38bdf8,#a78bfa) border-box;
-border:1px solid transparent}
-.card.all:before{opacity:.1}
-.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
-.pill{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);
-font-size:13.5px;font-weight:600;color:var(--tx);cursor:pointer;transition:.15s;backdrop-filter:blur(14px)}
-.pill.on{border-color:var(--accent);background:rgba(79,141,255,.2);box-shadow:0 0 16px rgba(79,141,255,.32)}
-.pill:active{transform:scale(.95)}
-/* quiz */
-.bar{position:sticky;top:0;z-index:6;padding:10px 0;background:linear-gradient(#050b1f,rgba(5,11,31,.72),transparent)}
-.barin{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:16px;background:rgba(12,22,52,.72);
-border:1px solid var(--line);backdrop-filter:blur(18px)}
-.back{border:0;background:none;color:var(--mut);font-size:19px;cursor:pointer;padding:0 6px;line-height:1}
-.ti{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
-.track{flex:1;height:7px;border-radius:8px;background:rgba(255,255,255,.11);overflow:hidden}
-.fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#4f8dff,#38bdf8,#a78bfa);transition:width .28s}
-.cnt{font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-.qcard{padding:20px;margin-top:14px}
-.qtag{display:inline-block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);
-border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:12px}
-.qtext{font-size:17px;font-weight:600;margin:0 0 14px;line-height:1.45}
-.o{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1px solid var(--line);border-radius:14px;
-margin-top:9px;cursor:pointer;background:rgba(255,255,255,.03);transition:.15s;font-size:15px}
-.o:hover{border-color:var(--accent)}
-.o .l{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;
-font-weight:800;background:rgba(255,255,255,.12)}
-.o.sel{border-color:var(--accent);background:rgba(79,141,255,.16)}
-.o.sel .l{background:linear-gradient(135deg,#4f8dff,#38bdf8)}
-.o.ok{border-color:var(--ok);background:rgba(47,208,138,.15)}
-.o.ok .l{background:var(--ok);color:#03130c}
-.o.bad{border-color:var(--bad);background:rgba(255,93,108,.15)}
-.o.bad .l{background:var(--bad);color:#1a0206}
+body{background:var(--bg);color:var(--ink);
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh;
+overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* ---------- background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+background:radial-gradient(130% 90% at 50% -18%,#0d1c40 0%,#070c1e 46%,#04060f 100%)}
+.bg:before,.bg:after{content:"";position:absolute;border-radius:50%;filter:blur(72px);opacity:.5;will-change:transform}
+.bg:before{width:76vw;height:76vw;left:-26vw;top:-12vh;
+background:radial-gradient(circle,#2a55d8 0%,rgba(42,85,216,0) 66%);animation:drift1 28s ease-in-out infinite alternate}
+.bg:after{width:66vw;height:66vw;right:-24vw;bottom:-14vh;
+background:radial-gradient(circle,#1b7fb8 0%,rgba(27,127,184,0) 66%);animation:drift2 34s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(9vw,7vh,0) scale(1.14)}}
+@keyframes drift2{to{transform:translate3d(-7vw,-9vh,0) scale(1.1)}}
+/* ---------- shell ---------- */
+.wrap{max-width:620px;margin:0 auto;padding:0 18px calc(128px + var(--safe))}
+.wrap.focus{padding-bottom:calc(92px + var(--safe))}
+.qwrap{min-height:calc(100vh - 104px);min-height:calc(100dvh - 104px)}
+header{padding:30px 2px 2px}
+h1{margin:0;font-size:clamp(27px,7.2vw,34px);font-weight:750;letter-spacing:-.035em;line-height:1.08;
+background:linear-gradient(180deg,#ffffff 0%,#c3d2ff 62%,#93a9e6 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{margin-top:7px;font-size:12px;color:var(--dim2);letter-spacing:.01em}
+.sec{display:flex;align-items:center;gap:12px;margin:26px 0 12px}
+.sec span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim2);white-space:nowrap}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(150,180,255,0))}
+/* ---------- all regions ---------- */
+.hero{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+padding:17px 16px;border-radius:22px;cursor:pointer;font:inherit;color:inherit;overflow:hidden;
+background:linear-gradient(125deg,rgba(74,120,255,.30),rgba(56,189,248,.13) 52%,rgba(167,139,250,.22));
+border:1px solid rgba(155,190,255,.3);
+box-shadow:0 20px 44px -22px rgba(48,96,255,.9),inset 0 1px 0 rgba(255,255,255,.16);
+transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s;
+animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(120% 150% at 0% 0%,rgba(255,255,255,.17),rgba(255,255,255,0) 56%)}
+.hero:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:34%;pointer-events:none;
+background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));
+transform:skewX(-16deg);animation:sweep 8.5s ease-in-out 1.2s infinite}
+.hero>*{position:relative;z-index:1}
+.hero:active{transform:scale(.975);box-shadow:0 10px 26px -18px rgba(48,96,255,.9),inset 0 1px 0 rgba(255,255,255,.16)}
+.heroT{display:block;font-size:17px;font-weight:700;letter-spacing:-.025em}
+.heroS{display:block;font-size:12.5px;color:#bccbf6;margin-top:3px}
+.heroGo{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+/* ---------- region list ---------- */
+.list{display:flex;flex-direction:column;gap:9px}
+.row{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+padding:15px 14px 15px 18px;border-radius:17px;cursor:pointer;font:inherit;color:inherit;
+background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s;
+animation:rowIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.row:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:0 4px 4px 0;
+background:var(--h);box-shadow:0 0 16px var(--h);opacity:.95}
+.row:active{transform:scale(.982);border-color:rgba(255,255,255,.26);background:rgba(30,42,76,.62)}
+.row .nm{font-size:15.5px;font-weight:600;letter-spacing:-.018em}
+.row .ct{margin-left:auto;flex:none;font-size:11.5px;font-weight:600;color:var(--dim);
+font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;
+background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.row .chev{flex:none;color:var(--dim2);transition:transform .2s,color .2s}
+.row:active .chev{transform:translateX(3px);color:#cfdaff}
+/* ---------- segmented ---------- */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:15px;
+background:rgba(255,255,255,.045);border:1px solid var(--line);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg .ind{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);border-radius:11px;
+background:linear-gradient(140deg,#5f96ff,#3f78f5);
+box-shadow:0 8px 20px -8px rgba(70,130,255,.95),inset 0 1px 0 rgba(255,255,255,.4);
+transition:transform .34s cubic-bezier(.3,.9,.2,1)}
+.seg[data-on="rand"] .ind{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13.5px;font-weight:650;
+color:var(--dim);padding:11px 0;border-radius:11px;cursor:pointer;transition:color .22s}
+.seg button.on{color:#fff}
+/* ---------- quiz ---------- */
+.pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:rgba(255,255,255,.07)}
+.pbar i{position:relative;display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+background:linear-gradient(90deg,#4f8dff,#38bdf8 55%,#a78bfa);
+box-shadow:0 0 14px rgba(90,170,255,.85);transition:width .5s cubic-bezier(.3,.9,.2,1)}
+.pbar i:after{content:"";position:absolute;right:-3px;top:-2px;width:7px;height:7px;border-radius:50%;
+background:#d5ecff;box-shadow:0 0 12px 2px rgba(110,200,255,.9);opacity:.95}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:11px;
+margin:0 calc(50% - 50vw);
+padding:max(14px,env(safe-area-inset-top,0px)) calc(50vw - 50%) 13px;
+background:linear-gradient(180deg,rgba(7,10,24,.97) 0%,rgba(6,9,21,.93) 72%,rgba(6,9,21,.86) 100%);
+backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(150,180,255,.08);
+box-shadow:0 10px 24px -18px rgba(0,0,0,.9)}
+.ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;cursor:pointer;
+color:#cfdaff;background:rgba(255,255,255,.06);border:1px solid var(--line);
+transition:transform .16s,background .2s}
+.ic:active{transform:scale(.9);background:rgba(255,255,255,.13)}
+.tn{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--dim);
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
+.tc{flex:none;font-size:12px;color:var(--dim2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.tc b{font-size:15px;font-weight:700;color:var(--ink);margin-right:1px}
+.qcard{position:relative;padding:21px 17px 19px;border-radius:24px;
+background:linear-gradient(180deg,rgba(23,33,64,.76),rgba(13,19,40,.66));
+border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+box-shadow:0 30px 64px -34px #000,inset 0 1px 0 rgba(255,255,255,.075);
+animation:cardIn .46s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2)}
+.qtext{margin:9px 0 17px;font-size:18.5px;line-height:1.42;font-weight:600;letter-spacing:-.022em;
+text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:9px}
+.o{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+padding:13px 13px 13px 12px;min-height:56px;border-radius:16px;cursor:pointer;font:inherit;color:var(--ink);
+background:rgba(255,255,255,.032);border:1px solid rgba(150,180,255,.15);
+-webkit-user-select:none;user-select:none;touch-action:manipulation;
+transition:transform .16s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s,opacity .3s;
+animation:optIn .44s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.o:active{transform:scale(.986);background:rgba(255,255,255,.085)}
+.o .l{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+font-size:11.5px;font-weight:800;color:#c7d5ff;background:rgba(255,255,255,.075);
+border:1px solid rgba(255,255,255,.09);transition:.22s}
+.o .t{font-size:15px;line-height:1.36;letter-spacing:-.012em}
+.o .mk{margin-left:auto;flex:none;width:20px;height:20px;display:grid;place-items:center;
+opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.o.ok{border-color:rgba(61,220,151,.5);
+background:linear-gradient(100deg,rgba(61,220,151,.17),rgba(61,220,151,.05));
+box-shadow:0 0 0 1px rgba(61,220,151,.14),0 16px 34px -22px rgba(61,220,151,.9)}
+.o.ok .l{background:rgba(61,220,151,.92);color:#04150e;border-color:transparent}
+.o.ok .mk{opacity:1;transform:none;color:var(--ok)}
+.o.bad{border-color:rgba(255,107,125,.5);
+background:linear-gradient(100deg,rgba(255,107,125,.16),rgba(255,107,125,.05));
+box-shadow:0 0 0 1px rgba(255,107,125,.12),0 16px 34px -22px rgba(255,107,125,.85)}
+.o.bad .l{background:rgba(255,107,125,.92);color:#1a0206;border-color:transparent}
+.o.bad .mk{opacity:1;transform:none;color:var(--bad)}
+.o.dim{opacity:.4}
+.o.sh{animation:shake .42s cubic-bezier(.36,.07,.19,.97) both}
+.o.pop{animation:pop .5s cubic-bezier(.2,.9,.2,1) both}
 .locked .o{cursor:default}
-.fb{margin-top:12px;font-size:13.5px;color:var(--mut);display:none}
-.fb.show{display:block}
-.fb b.g{color:var(--ok)}.fb b.r{color:var(--bad)}
-.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));z-index:20;
-padding:9px;border-radius:20px;background:rgba(16,30,66,.6);border:1px solid rgba(150,190,255,.22);
-backdrop-filter:blur(18px);box-shadow:0 14px 44px rgba(10,40,120,.5)}
-.dock button{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;
-background:linear-gradient(92deg,#3b82f6,#38bdf8);box-shadow:0 8px 24px rgba(56,140,255,.42)}
-.dock button:disabled{opacity:.45;box-shadow:none}
-.dock button:active{transform:scale(.985)}
-/* results */
-.score{text-align:center;padding:26px 20px;margin-top:16px}
-.score .big{font-size:52px;font-weight:800;letter-spacing:-1px;
-background:linear-gradient(92deg,#2fd08a,#4f8dff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.score .sub{color:var(--mut);font-size:14px;margin-top:4px}
-.miss{margin-top:16px}
-.miss h3{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin:0 0 10px 4px}
-.mitem{padding:14px 16px;margin-bottom:9px;font-size:14px}
-.mitem .mq{font-weight:600;margin-bottom:6px}
-.mitem .ma{color:var(--ok);font-size:13.5px}
-.mitem .my{color:var(--bad);font-size:13px;margin-top:3px}
-footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:26px}
-#app{animation:in .34s cubic-bezier(.2,.8,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.qcard{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fb{display:none;margin-top:13px;padding:12px 13px;border-radius:15px;align-items:flex-start;gap:10px;
+font-size:13px;line-height:1.4}
+.fb.show{display:flex;animation:fbIn .38s cubic-bezier(.2,.8,.2,1) both}
+.fb.good{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.26);color:#a9f0cf}
+.fb.bad{background:rgba(255,107,125,.09);border:1px solid rgba(255,107,125,.24);color:#ffc4cc}
+.fb .fi{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+font-size:11px;font-weight:900;margin-top:1px}
+.fb.good .fi{background:var(--ok);color:#04150e}
+.fb.bad .fi{background:var(--bad);color:#1a0206}
+.fb .ft{min-width:0}
+.fb .ft b{display:block;font-size:12.5px;color:#fff;font-weight:700;margin-bottom:1px;letter-spacing:.005em}
+.fb.good .ft b{margin-bottom:0}
+.fb .ft span{display:block}
+/* ---------- dock ---------- */
+.dock{position:fixed;left:50%;bottom:calc(14px + var(--safe));z-index:70;isolation:isolate;
+width:min(600px,calc(100% - 28px));transform:translate(-50%,150%);opacity:0;pointer-events:none;
+transition:transform .44s cubic-bezier(.2,.9,.2,1),opacity .3s}
+.dock.up{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.dock:before{content:"";position:absolute;left:-14px;right:-14px;top:-42px;bottom:-20px;z-index:-1;
+pointer-events:none;background:linear-gradient(180deg,rgba(4,6,15,0) 0%,rgba(4,6,15,.62) 52%,#04060f 88%)}
+.dock button{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+padding:17px 18px;border:0;border-radius:18px;font:inherit;font-size:16px;font-weight:750;letter-spacing:-.012em;
+color:#fff;cursor:pointer;touch-action:manipulation;
+background:linear-gradient(100deg,#3f7bff,#4aa8ff 56%,#34d3e6);
+box-shadow:0 18px 40px -16px rgba(64,140,255,.95),inset 0 1px 0 rgba(255,255,255,.38);
+transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .2s}
+.dock button:active{transform:scale(.98);filter:brightness(1.06)}
+/* ---------- results ---------- */
+.score{position:relative;margin-top:4px;padding:24px 18px 22px;border-radius:26px;text-align:center;
+background:linear-gradient(180deg,rgba(23,33,64,.76),rgba(11,16,34,.62));
+border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+box-shadow:0 30px 64px -34px #000,inset 0 1px 0 rgba(255,255,255,.075);
+animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both}
+.ringwrap{position:relative;width:172px;height:172px;margin:0 auto}
+.ring{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tk{fill:none;stroke:rgba(255,255,255,.075);stroke-width:9}
+.ring .pg{fill:none;stroke:url(#rg);stroke-width:9;stroke-linecap:round;
+animation:ringIn 1.15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--o)}}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.pct{font-size:41px;font-weight:800;letter-spacing:-.045em;line-height:1;
+background:linear-gradient(180deg,#fff,#b6c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pct em{font-size:17px;font-style:normal;font-weight:700;margin-left:1px}
+.frac{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.verdict{margin-top:15px;font-size:12.5px;color:var(--dim2);letter-spacing:.02em}
+.miss{margin-top:22px}
+.mitem{position:relative;padding:14px 15px 14px 17px;margin-bottom:10px;border-radius:16px;
+background:rgba(255,255,255,.032);border:1px solid var(--line);
+animation:rowIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.mitem:before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:0 4px 4px 0;
+background:var(--bad);opacity:.72}
+.mq{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.012em;margin-bottom:9px}
+.ans{display:flex;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.38;margin-top:5px}
+.ans i{flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;
+font-size:9px;font-weight:900;font-style:normal;margin-top:1px}
+.ans.good{color:#a9f0cf}
+.ans.good i{background:rgba(61,220,151,.9);color:#04150e}
+.ans.bad{color:#ffc4cc}
+.ans.bad i{background:rgba(255,107,125,.9);color:#1a0206}
+footer{padding:30px 0 6px;text-align:center;font-size:12px;color:var(--dim2);letter-spacing:.01em}
+@keyframes rowIn{from{opacity:0;transform:translateY(11px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes optIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.022)}100%{transform:scale(1)}}
+@keyframes shake{10%,90%{transform:translateX(-1.5px)}20%,80%{transform:translateX(3px)}
+30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+@keyframes sweep{0%,72%{left:-45%}100%{left:125%}}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+.hero:after{display:none}
+}
 </style></head><body>
 <div class="bg"></div>
-<div class="wrap">
-<header><h1>Lower Limb MCQ</h1><div class="by">by 𝐘𝐚𝐡𝐢𝐚</div></header>
-<div id="app"></div>
-<footer>Dr. Wagih El-Husseiny question bank &middot; answers from the original key</footer>
-</div>
+<div class="wrap"><div id="app"></div></div>
 <script>
 const REGIONS=[{"id": "front", "name": "Front of thigh", "n": 27, "hue": "#4f8dff"}, {"id": "triangle", "name": "Femoral triangle", "n": 12, "hue": "#38bdf8"}, {"id": "medial", "name": "Medial compartment", "n": 17, "hue": "#818cf8"}, {"id": "gluteal", "name": "Gluteal region", "n": 34, "hue": "#22d3ee"}, {"id": "back", "name": "Back of thigh", "n": 11, "hue": "#60a5fa"}, {"id": "veins", "name": "Superficial veins", "n": 2, "hue": "#7dd3fc"}, {"id": "sheath", "name": "Femoral sheath", "n": 6, "hue": "#6366f1"}, {"id": "artery", "name": "Femoral artery", "n": 12, "hue": "#0ea5e9"}, {"id": "canal", "name": "Adductor canal", "n": 5, "hue": "#3b82f6"}, {"id": "popfossa", "name": "Popliteal fossa", "n": 2, "hue": "#2dd4bf"}, {"id": "popartery", "name": "Popliteal artery", "n": 2, "hue": "#a78bfa"}, {"id": "leg", "name": "Leg", "n": 23, "hue": "#f472b6"}, {"id": "foot", "name": "Foot", "n": 12, "hue": "#fbbf24"}, {"id": "nerves", "name": "Nerves", "n": 20, "hue": "#34d399"}, {"id": "joints", "name": "Joints", "n": 19, "hue": "#f87171"}];
 const Q=[{"r": "front", "q": "Tensor fascia lata is supplied by:", "o": ["anterior division of femoral nerve", "superior gluteal nerve", "nerve to vastus lateralis", "inferior gluteal nerve", "lateral femoral cutaneous nerve"], "a": 1}, {"r": "front", "q": "Which of the following muscles is part of the quadriceps femoris group?", "o": ["Biceps femoris", "Semitendinosus", "Rectus femoris", "Adductor longus"], "a": 2}, {"r": "front", "q": "The primary nerve supply to the anterior compartment of the thigh is the:", "o": ["Sciatic nerve", "Femoral nerve", "Obturator nerve", "Tibial nerve"], "a": 1}, {"r": "front", "q": "The iliotibial tract is a thickened portion of which structure?", "o": ["Sartorius", "Tensor fasciae latae", "Vastus lateralis", "Adductor magnus"], "a": 1}, {"r": "front", "q": "The sartorius muscle primarily performs which action?", "o": ["Extension of the knee", "Adduction of the thigh", "Flexion and lateral rotation of the thigh", "Flexion of the knee"], "a": 2}, {"r": "front", "q": "The longest muscle in the human body is the:", "o": ["Biceps femoris", "Sartorius", "Rectus femoris", "Gracilis"], "a": 1}, {"r": "front", "q": "The patellar ligament attaches to which bony landmark?", "o": ["Tibial tuberosity", "Medial malleolus", "Lateral malleolus", "Head of the fibula"], "a": 0}, {"r": "front", "q": "Which of the following muscles is not part of the quadriceps femoris group?", "o": ["Vastus lateralis", "Vastus intermedius", "Biceps femoris", "Vastus medialis"], "a": 2}, {"r": "front", "q": "Which muscle flexes both the thigh and the leg?", "o": ["Rectus femoris", "Sartorius", "Adductor longus", "Vastus lateralis"], "a": 1}, {"r": "front", "q": "The fascia lata is a deep fascia that encloses which part of the body?", "o": ["Thigh", "Arm", "Forearm", "Leg"], "a": 0}, {"r": "front", "q": "The quadriceps tendon attaches to which bone?", "o": ["Patella", "Tibia", "Femur", "Fibula"], "a": 0}, {"r": "front", "q": "Which muscle is involved in the extension of the thigh?", "o": ["Biceps femoris", "Gluteus maximus", "Sartorius", "Pectineus"], "a": 1}, {"r": "front", "q": "Which muscle is innervated by the femoral nerve and assists in flexion of the hip?", "o": ["Sartorius", "Adductor longus", "Tensor fasciae latae", "Gluteus maximus"], "a": 0}, {"r": "front", "q": "The primary action of the quadriceps femoris muscle group is:", "o": ["Flexion of the hip", "Extension of the knee", "Flexion of the knee", "Adduction of the thigh"], "a": 1}, {"r": "front", "q": "Which muscle is the longest in the body and aids in flexing, abducting, and laterally rotating the thigh?", "o": ["Sartorius", "Rectus femoris", "Gracilis", "Tensor fasciae latae"], "a": 0}, {"r": "front", "q": "Which muscle is not involved in the extension of the knee joint?", "o": ["Vastus lateralis", "Vastus medialis", "Rectus femoris", "Biceps femoris"], "a": 3}, {"r": "front", "q": "Which of the following is a function of the tensor fasciae latae?", "o": ["Extends the hip", "Flexes and medially rotates the thigh", "Adducts the thigh", "abducts the hip joint"], "a": 3}, {"r": "front", "q": "Which ligament connects the patella to the tibia?", "o": ["Anterior cruciate ligament", "Posterior cruciate ligament", "Patellar ligament", "Medial collateral ligament"], "a": 2}, {"r": "front", "q": "The rectus femoris muscle originates from:", "o": ["Anterior inferior iliac spine", "Greater trochanter", "Lesser trochanter", "Ischial tuberosity"], "a": 0}, {"r": "front", "q": "Which muscle assists in both knee extension and hip flexion?", "o": ["Rectus femoris", "Vastus lateralis", "Biceps femoris", "Semitendinosus"], "a": 0}, {"r": "front", "q": "The primary function of the vastus lateralis muscle is to:", "o": ["Flex the hip", "Extend the knee", "Flex the knee", "Adduct the thigh"], "a": 1}, {"r": "front", "q": "The main action of the sartorius muscle is:", "o": ["Extension of the knee", "Flexion, abduction, and lateral rotation of the thigh", "Adduction of the thigh", "Medial rotation of the thigh"], "a": 1}, {"r": "front", "q": "Which muscle group is responsible for extending the knee?", "o": ["Quadriceps femoris", "Hamstrings", "Adductors", "Gluteals"], "a": 0}, {"r": "front", "q": "Which muscle assists in the flexion and medial rotation of the knee?", "o": ["Sartorius", "Biceps femoris", "Semitendinosus", "Vastus lateralis"], "a": 0}, {"r": "front", "q": "Which structure separates the greater and lesser trochanters of the femur?", "o": ["Intertrochanteric line", "Linea aspera", "Gluteal tuberosity", "Medial epicondyle"], "a": 0}, {"r": "front", "q": "The vastus intermedius muscle is located:", "o": ["Superficial to the rectus femoris", "Deep to the rectus femoris", "Lateral to the vastus lateralis", "Medial to the vastus medialis"], "a": 1}, {"r": "front", "q": "Which muscle does NOT receive motor innervation from the femoral nerve?", "o": ["Quadriceps femoris", "Sartorius", "Pectineus", "Adductor magnus"], "a": 3}, {"r": "triangle", "q": "The medial border of the femoral triangle is formed by which muscle?", "o": ["Sartorius", "Adductor longus", "Pectineus", "Gracilis"], "a": 1}, {"r": "triangle", "q": "Which muscle forms the floor of the femoral triangle?", "o": ["Sartorius", "Psoas major", "Rectus femoris", "Gluteus medius"], "a": 1}, {"r": "triangle", "q": "Which structure is found in the femoral triangle?", "o": ["Popliteal vein", "Femoral artery", "Sciatic nerve", "Iliotibial band"], "a": 1}, {"r": "triangle", "q": "The femoral vein becomes the external iliac vein after passing through which structure?", "o": ["Inguinal ligament", "Femoral triangle", "Adductor canal", "Popliteal fossa"], "a": 0}, {"r": "triangle", "q": "Which of the following is not a boundary of the femoral triangle?", "o": ["Sartorius", "Adductor longus", "Inguinal ligament", "Iliotibial tract"], "a": 3}, {"r": "triangle", "q": "Which muscle forms the medial boundary of the femoral triangle?", "o": ["Sartorius", "Adductor longus", "Iliopsoas", "Pectineus"], "a": 1}, {"r": "triangle", "q": "Which muscle forms the lateral boundary of the femoral triangle?", "o": ["Sartorius", "Adductor longus", "Inguinal ligament", "Pectineus"], "a": 0}, {"r": "triangle", "q": "Which of the following structures does NOT form the boundaries of the femoral triangle?", "o": ["Inguinal ligament", "Sartorius muscle", "Adductor longus muscle", "Rectus femoris"], "a": 3}, {"r": "triangle", "q": "Which structure forms the floor of the femoral triangle?", "o": ["Gracilis muscle", "Inguinal ligament", "Adductor longus muscle", "Quadriceps femoris muscle"], "a": 2}, {"r": "triangle", "q": "Which muscle is NOT part of the muscles that form the boundaries of the femoral triangle?", "o": ["Adductor longus", "Sartorius", "Pectineus", "Rectus femoris"], "a": 3}, {"r": "triangle", "q": "Which structure serves as the roof of the femoral triangle?", "o": ["Inguinal ligament", "Fascia lata", "Iliopsoas muscle", "Sartorius muscle"], "a": 1}, {"r": "triangle", "q": "The femoral nerve passes through which muscle before entering the femoral triangle?", "o": ["Psoas major", "Iliacus", "Pectineus", "Rectus femoris"], "a": 0}, {"r": "medial", "q": "The obturator nerve passes through the:", "o": ["Obturator foramen", "Inguinal ligament", "Greater sciatic notch", "Femoral canal"], "a": 0}, {"r": "medial", "q": "The obturator nerve supplies which group of muscles?", "o": ["Gluteal muscles", "Adductor muscles of the thigh", "Extensor muscles of the leg", "Flexor muscles of the thigh"], "a": 1}, {"r": "medial", "q": "Which muscle is not part of the medial compartment of the thigh?", "o": ["Adductor magnus", "Gracilis", "Sartorius", "Adductor brevis"], "a": 2}, {"r": "medial", "q": "The primary action of the adductor muscles of the thigh is:", "o": ["Adduction of the thigh", "Extension of the thigh", "Flexion of the thigh", "Abduction of the thigh"], "a": 0}, {"r": "medial", "q": "Which of the following muscles is innervated by the obturator nerve?", "o": ["Rectus femoris", "Sartorius", "Adductor longus", "Tensor fasciae latae"], "a": 2}, {"r": "medial", "q": "The gracilis muscle is located in which compartment of the thigh?", "o": ["Anterior", "Posterior", "Medial", "Lateral"], "a": 2}, {"r": "medial", "q": "Which muscle is primarily responsible for adduction of the thigh?", "o": ["Adductor magnus", "Gluteus medius", "Biceps femoris", "Sartorius"], "a": 0}, {"r": "medial", "q": "Which muscle of the thigh is innervated by both the femoral and obturator nerves?", "o": ["Pectineus", "Adductor magnus", "Gracilis", "Sartorius"], "a": 0}, {"r": "medial", "q": "The adductor magnus muscle has a dual innervation by which nerves?", "o": ["Femoral and sciatic nerves", "Obturator and sciatic nerves", "Femoral and obturator nerves", "Sciatic and tibial nerves"], "a": 1}, {"r": "medial", "q": "The pectineus muscle is located in which compartment of the thigh?", "o": ["Anterior", "Medial", "Posterior", "Lateral"], "a": 1}, {"r": "medial", "q": "The gracilis muscle assists in which of the following movements?", "o": ["Flexion and medial rotation of the thigh", "Extension and lateral rotation of the thigh", "Abduction and flexion of the thigh", "Adduction and medial rotation of the thigh"], "a": 3}, {"r": "medial", "q": "Which muscle has a dual role in both adduction and medial rotation of the thigh?", "o": ["Gluteus medius", "Adductor longus", "Biceps femoris", "Sartorius"], "a": 1}, {"r": "medial", "q": "Which nerve innervates the adductor magnus muscle?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Both b and c"], "a": 3}, {"r": "medial", "q": "The obturator externus muscle is innervated by which nerve?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 1}, {"r": "medial", "q": "The adductor brevis muscle is innervated by which nerve?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 1}, {"r": "medial", "q": "The primary function of the adductor longus muscle is to:", "o": ["Abduct the thigh", "Adduct the thigh", "Extend the knee", "Flex the hip"], "a": 1}, {"r": "medial", "q": "Which muscle is part of the anterior compartment of the thigh?", "o": ["Semitendinosus", "Rectus femoris", "Adductor magnus", "Gracilis"], "a": 1}, {"r": "gluteal", "q": "The sciatic nerve in the gluteal region:", "o": ["rests directly on ischium", "is accompanied by posterior cutaneous nerve of thigh", "supplies obturator internus", "supplies quadratus femoris", "none of the above"], "a": 0}, {"r": "gluteal", "q": "Which of the following structures does NOT pass through the greater sciatic foramen?", "o": ["the sciatic nerve", "the pudendal nerve and vessels", "the posterior cutaneous nerve of the thigh", "the inferior gluteal nerve and vessels", "the nerve to obturator externus"], "a": 4}, {"r": "gluteal", "q": "Passing through the greater sclatic notch deep to the sciatic nerve is which of the following?", "o": ["internal pudendal vessels and nerve", "inferior gemellus muscle", "posterior cutaneous nerve of the thigh", "nerve to quadratus femoris", "none of the above"], "a": 3}, {"r": "gluteal", "q": "The main function of gluteus maximus is which of thefollowing:", "o": ["a site for injections", "a cushion for sitting", "a flexor of the hip", "a lateral rotator of the hip", "an extensor to the hip"], "a": 4}, {"r": "gluteal", "q": "The superior gluteal nerve supplies:", "o": ["gluteus medius", "gluteus minimus", "tensor fascia latae", "none of the above", "all of the above"], "a": 4}, {"r": "gluteal", "q": "The most powerful extensor of the hip is:", "o": ["gluteus maximus", "psoas major", "iliacus", "obturator externus", "piriformis"], "a": 0}, {"r": "gluteal", "q": "Gluteus maximus", "o": ["Arises from the gluteal fossa of the ileum between the middle and superior gluteal lines", "is supplied by the superior gluteal nerve", "extends and medially rotates the hip", "mostly inserts into the iliotibial tract", "paralysis results in a waddling gait"], "a": 3}, {"r": "gluteal", "q": "The sciatic nerve", "o": ["Arises from L3/4/5/S1/2", "Emerges from below the lower border of piriformis", "Most commonly divides onto common peronealand tibial branches in the middle of the popliteal fossa.", "Can be injured by intramuscular injections in the uppi outer quadrant of the buttock.", "Gives no branches in the gluteal compartment"], "a": 1}, {"r": "gluteal", "q": "All of the following are lateral rotators of the hip EXCEPT", "o": ["Gluteus maximus", "Gluteus medius", "Gamellus superior", "Quadratus femoris", "Piriformis"], "a": 1}, {"r": "gluteal", "q": "This structure forms the boundary between the greater and lesser sciatic foramina:", "o": ["Ischial tuberosity", "posterior superior illac spine", "sacrotuberous ligament", "sacrospinous ligament", "piriformis muscle"], "a": 3}, {"r": "gluteal", "q": "This is the only gluteal muscle to originate from the posterior surface of the sacrum:", "o": ["quadratus femoris", "gluteus maximus", "gluteus medius", "piriformis", "biceps femoris"], "a": 1}, {"r": "gluteal", "q": "If the sciatic nerve were damaged by an intramuscular injection in the buttocks,the patient would have diminished cutaneous sensation on the:", "o": ["dorsum of the foot", "Antero-medial side of the leg", "both", "neither"], "a": 0}, {"r": "gluteal", "q": "All the following pass through the greater sciatic foramen EXCEPT:", "o": ["Piriformis muscle", "pudendal nerve", "sciatic nerve", "inferior gluteal vessels and nerve", "obturator internus tendon"], "a": 4}, {"r": "gluteal", "q": "The superior gluteal nerve:", "o": ["contains fibers from the second and third lumbarnerves", "leaves the pelvis just inferior to the piriformis muscle", "must be intact to resist pelvic tilt during gait", "innervates the piriformis muscle"], "a": 2}, {"r": "gluteal", "q": "All of the following muscles are lateral rotators of the thigt the hip EXCEPT the:", "o": ["gluteus maximus", "gluteus minimus", "obturator internus", "obturator externus", "Piriformis"], "a": 4}, {"r": "gluteal", "q": "What neve has been damaged in a patient whose pelvis too far toward the right when walking?", "o": ["left inferior gluteal nerve", "right femoral nerve", "right superior gluteal nerve", "left superior gluteal nerve", "right inferior gluteal nerve"], "a": 1}, {"r": "gluteal", "q": "Which nerve has been damaged in a patient whose pelvis down to the left when he stands on his right foot?", "o": ["right inferior gluteal nerve", "right superior gluteal nerve", "left inferior gluteal nerve", "left superior gluteal nerve", "left obturator nerve"], "a": 4}, {"r": "gluteal", "q": "The gluteus maximus muscle:", "o": ["has an origin from the Ischium", "inserts only onto the femur", "Is a flexor of the thigh at the hip", "is innervated by the superior gluteal nerve", "none of the above"], "a": 4}, {"r": "gluteal", "q": "The inferior gluteal nerve:", "o": ["contains fibers from the second and third lumbarnerves", "leaves the pelvis just inferior to the piriformis muscle", "must be intact to resist pelvic tilt during gait", "innervates the tensor faschia lata muscle", "innervates the gemellus inferior muscle"], "a": 1}, {"r": "gluteal", "q": "Which of the following muscles is not an abductor?", "o": ["gluteus maximus", "gluteus medius", "deltoid", "supraspinatus", "dorsal interosseous."], "a": 0}, {"r": "gluteal", "q": "All of the following muscles are lateral rotators of the thigh at the hip joint except:", "o": ["sartorius", "obturator externus", "obturator internus", "gracilis", "quadratus femoris"], "a": 3}, {"r": "gluteal", "q": "Gluteus maximus:", "o": ["forms the gluteal fold", "has four bursae beneath it", "has blood supply solely from the inferior gluteal artery", "Is the chief hip flexion", "has 50% of fibers inserting into the gluteal tuberosity"], "a": 3}, {"r": "gluteal", "q": "The sciatic nerve:", "o": ["lies deep to the posterior femoral cutaneous nerve", "passes down over obturator internus,quadratus, femoris and piriformis", "Tibial and common peroneal components separate behind the hip joint", "in the buttock it lies midway between the greater trochanter and pubic tuberosity", "is derived from L3,4,5,S1,2"], "a": 0}, {"r": "gluteal", "q": "Piriformis:", "o": ["is a lateral rotator of the hip joint", "passes through the lesser sciatic foramen", "is the preferred site of intramuscular gluteal injection", "passes anterior to the femoral neck", "lies deep to the sciatic nerve"], "a": 0}, {"r": "gluteal", "q": "The gluteus maximus muscle is primarily responsible for:", "o": ["Flexion of the hip", "Abduction of the thigh", "Extension of the hip", "Medial rotation of the thigh"], "a": 2}, {"r": "gluteal", "q": "Trendelenburg's sign is used to assess the function of:", "o": ["Gluteus maximus", "Gluteus medius and minimus", "Tensor fascia lata", "Piriformis"], "a": 1}, {"r": "gluteal", "q": "The safe area for intramuscular injection in the gluteal region is located in the:", "o": ["Upper outer quadrant", "Lower outer quadrant", "Upper inner quadrant", "Lower inner quadrant"], "a": 0}, {"r": "gluteal", "q": "Which muscle is responsible for the lateral rotation of the thigh?", "o": ["Gluteus maximus", "Gluteus medius", "Piriformis", "Adductor magnus"], "a": 2}, {"r": "gluteal", "q": "Which structure does not pass through the greater sciatic foramen?", "o": ["Sciatic nerve", "Piriformis muscle", "Obturator internus muscle", "Superior gluteal artery"], "a": 2}, {"r": "gluteal", "q": "Which of the following is a primary action of the gluteus maximus muscle?", "o": ["Flexion of the hip", "Extension of the hip", "Adduction of the hip", "Abduction of the hip"], "a": 1}, {"r": "gluteal", "q": "Which muscle is innervated by the superior gluteal nerve?", "o": ["Gluteus maximus", "Gluteus medius", "Gluteus minimus", "Both b and c"], "a": 3}, {"r": "gluteal", "q": "Which muscle is responsible for the abduction and medial rotation of the thigh?", "o": ["Gluteus maximus", "Gluteus medius", "Piriformis", "Obturator externus"], "a": 1}, {"r": "gluteal", "q": "Which of the following is a major hip abductor?", "o": ["Gluteus maximus", "Gluteus medius", "Adductor magnus", "Sartorius"], "a": 1}, {"r": "gluteal", "q": "Which artery passes through the greater sciatic foramen to supply the gluteal region?", "o": ["Femoral artery", "Superior gluteal artery", "Inferior gluteal artery", "Both b and c"], "a": 3}, {"r": "back", "q": "Which of the following muscles is part of the hamstring group?", "o": ["Rectus femoris", "Semitendinosus", "Vastus lateralis", "Sartorius"], "a": 1}, {"r": "back", "q": "The pes anserinus is formed by the insertion of which muscles?", "o": ["Sartorius, gracilis, semitendinosus", "Rectus femoris, vastus lateralis, vastus medialis", "Biceps femoris, semimembranosus, semitendinosus", "Gluteus medius, gluteus minimus, tensor fascia lata"], "a": 0}, {"r": "back", "q": "The main action of the hamstring muscles is to:", "o": ["Extend the knee", "Flex the hip", "Flex the knee", "Abduct the thigh"], "a": 2}, {"r": "back", "q": "Which nerve innervates the biceps femoris muscle?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 2}, {"r": "back", "q": "Which muscle is not part of the hamstrings?", "o": ["Semitendinosus", "Semimembranosus", "Rectus femoris", "Biceps femoris"], "a": 2}, {"r": "back", "q": "The pes anserinus is the common insertion point for which group of muscles?", "o": ["Sartorius, gracilis, semitendinosus", "Biceps femoris, semitendinosus, semimembranosus", "Adductor longus, adductor brevis, adductor magnus", "Rectus femoris, vastus lateralis, vastus medialis"], "a": 0}, {"r": "back", "q": "Which muscle forms the bulk of the posterior compartment of the thigh?", "o": ["Biceps femoris", "Semitendinosus", "Semimembranosus", "All of the above"], "a": 3}, {"r": "back", "q": "Which of the following structures is not part of the hamstring group?", "o": ["Semitendinosus", "Semimembranosus", "Biceps femoris (short head)", "Biceps femoris (long head)"], "a": 2}, {"r": "back", "q": "Which muscle originates from the ischial tuberosity and extends the hip?", "o": ["Biceps femoris", "Semitendinosus", "Semimembranosus", "All of the above"], "a": 3}, {"r": "back", "q": "Which muscle group is located in the posterior compartment of the thigh?", "o": ["Quadriceps femoris", "Hamstrings", "Adductors", "Gluteals"], "a": 1}, {"r": "back", "q": "The primary action of the biceps femoris muscle is:", "o": ["Extension of the hip and flexion of the knee", "Flexion of the hip and extension of the knee", "Adduction of the thigh", "Abduction of the thigh"], "a": 0}, {"r": "veins", "q": "The great saphenous vein drains into which vein?", "o": ["Popliteal vein", "Femoral vein", "External iliac vein", "Inferior vena cava"], "a": 1}, {"r": "veins", "q": "The deep veins in the lower limb:", "o": ["Have no valves", "Accompany arteries", "Are located in superficial fascia", "Drain into superficial veins"], "a": 1}, {"r": "sheath", "q": "Which of the following is not a content of the femoral sheath?", "o": ["Femoral artery", "Femoral vein", "Femoral nerve", "lymph nodes"], "a": 2}, {"r": "sheath", "q": "Which artery is the main vascular structure found within the femoral sheath?", "o": ["Femoral artery", "Deep femoral artery", "Profunda femoris artery", "External iliac artery"], "a": 0}, {"r": "sheath", "q": "What is the function of the femoral sheath?", "o": ["Provides a pathway for the femoral nerve", "Protects the femoral artery and vein", "Allows movement of the femoral vessels during hip flexion", "Secures the femoral triangle boundaries"], "a": 1}, {"r": "sheath", "q": "Which vein accompanies the femoral artery within the femoral sheath?", "o": ["femoral vein", "Great saphenous vein", "Popliteal vein", "Common iliac vein"], "a": 0}, {"r": "sheath", "q": "Which structure lies immediately lateral to the femoral artery within the femoral sheath?", "o": ["Femoral vein", "Femoral nerve", "Femoral canal", "Femoral lymph nodes"], "a": 0}, {"r": "sheath", "q": "The femoral sheath is an extension of which anatomical structure?", "o": ["Transversalis fascia", "External oblique aponeurosis", "Parietal peritoneum", "Inguinal ligament"], "a": 0}, {"r": "artery", "q": "Which structure passes through the adductor hiatus?", "o": ["Sciatic nerve", "Femoral artery", "Popliteal vein", "Saphenous nerve"], "a": 1}, {"r": "artery", "q": "The femoral artery continues as which artery after passing through the adductor hiatus?", "o": ["Popliteal artery", "Posterior tibial artery", "Anterior tibial artery", "Dorsalis pedis artery"], "a": 0}, {"r": "artery", "q": "Which artery primarily supplies blood to the muscles of the thigh?", "o": ["Popliteal artery", "Femoral artery", "Anterior tibial artery", "Posterior tibial artery"], "a": 1}, {"r": "artery", "q": "Which structure passes through the adductor hiatus?", "o": ["Femoral artery", "Femoral vein", "Sciatic nerve", "Both a and b"], "a": 3}, {"r": "artery", "q": "Which artery is a direct continuation of the external iliac artery?", "o": ["Femoral artery", "Popliteal artery", "Anterior tibial artery", "Posterior tibial artery"], "a": 0}, {"r": "artery", "q": "The femoral artery passes through which structure to become the popliteal artery?", "o": ["Inguinal ligament", "Femoral triangle", "Adductor hiatus", "Popliteal fossa"], "a": 2}, {"r": "artery", "q": "The lateral circumflex femoral artery is a branch of which artery?", "o": ["Femoral artery", "Deep artery of the thigh (profunda femoris)", "Popliteal artery", "External iliac artery"], "a": 0}, {"r": "artery", "q": "Which artery is located in the adductor canal?", "o": ["Femoral artery", "Popliteal artery", "Anterior tibial artery", "Posterior tibial artery"], "a": 0}, {"r": "artery", "q": "The femoral artery gives rise to which major branch within the thigh?", "o": ["Popliteal artery", "Deep artery of the thigh (profunda femoris)", "Lateral circumflex femoral artery", "Medial circumflex femoral artery"], "a": 1}, {"r": "artery", "q": "Which of the following is branch of the femoral artery within the adductor canal?", "o": ["Profunda femoris artery", "Descending genicular artery", "Saphenous artery", "Popliteal artery"], "a": 1}, {"r": "artery", "q": "Which of the following structures does NOT pass through the adductor hiatus?", "o": ["Femoral artery", "Femoral vein", "Femoral nerve", "Saphenous nerve"], "a": 2}, {"r": "artery", "q": "Which artery gives off the descending genicular artery within the adductor canal?", "o": ["Femoral artery", "Profunda femoris artery", "Popliteal artery", "Anterior tibial artery"], "a": 0}, {"r": "canal", "q": "The adductor canal contains all except:", "o": ["Femoral artery", "Femoral vein", "Saphenous nerve", "Sciatic nerve"], "a": 3}, {"r": "canal", "q": "Which of the following structures does not pass through the adductor canal?", "o": ["Femoral artery", "Femoral vein", "Saphenous nerve", "Sciatic nerve"], "a": 3}, {"r": "canal", "q": "Which nerve passes through the adductor canal?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Saphenous nerve"], "a": 3}, {"r": "canal", "q": "Which muscle forms the roof of the adductor canal?", "o": ["Adductor magnus", "Vastus medialis", "Sartorius", "Gracilis"], "a": 2}, {"r": "canal", "q": "What is the function of the adductor canal?", "o": ["Passage for the femoral artery and vein", "Protection of the femoral artery and vein", "Provides a pathway for the obturator nerve", "Houses the femoral lymph nodes"], "a": 0}, {"r": "popfossa", "q": "Which structure is not found within the popliteal fossa?", "o": ["Popliteal artery", "Tibial nerve", "Common fibular nerve", "Femoral nerve"], "a": 3}, {"r": "popfossa", "q": "The inferior boundary of the popliteal fossa is formed by the:", "o": ["Gastrocnemius muscle", "Semimembranosus muscle", "Biceps femoris tendon", "Popliteus muscle"], "a": 0}, {"r": "popartery", "q": "The popliteal artery divides into:", "o": ["Anterior and posterior tibial arteries", "Medial and lateral plantar arteries", "Femoral and deep femoral arteries", "Dorsalis pedis and fibular arteries"], "a": 0}, {"r": "popartery", "q": "The popliteal artery is a continuation of which artery?", "o": ["Anterior tibial artery", "Femoral artery", "Posterior tibial artery", "Dorsalis pedis artery"], "a": 1}, {"r": "leg", "q": "Which nerve provides the main motor supply to the muscles of the posterior compartment of the leg?", "o": ["Common peroneal nerve", "Tibial nerve", "Deep peroneal nerve", "Superficial peroneal nerve"], "a": 1}, {"r": "leg", "q": "Which muscle is considered the chief evertor of the foot?", "o": ["Tibialis anterior", "Peroneus longus", "Flexor hallucis longus", "Extensor digitorum longus"], "a": 1}, {"r": "leg", "q": "The dorsalis pedis artery is a continuation of which artery?", "o": ["Posterior tibial artery", "Anterior tibial artery", "Peroneal artery", "Medial plantar artery"], "a": 1}, {"r": "leg", "q": "The superior extensor retinaculum is located over which anatomical region?", "o": ["Medial side of the ankle", "Lateral side of the ankle", "Anterior aspect of the ankle", "Posterior aspect of the ankle"], "a": 2}, {"r": "leg", "q": "Which of the following compartments of the leg is supplied by the deep peroneal nerve?", "o": ["Posterior compartment", "Lateral compartment", "Anterior compartment", "Superficial compartment"], "a": 2}, {"r": "leg", "q": "The chief muscle of the anterior compartment of the leg is:", "o": ["Extensor hallucis longus", "Peroneus tertius", "Tibialis anterior", "Extensor digitorum longus"], "a": 2}, {"r": "leg", "q": "Which artery becomes the dorsalis pedis artery in the foot?", "o": ["Posterior tibial artery", "Anterior tibial artery", "Peroneal artery", "Medial plantar artery"], "a": 1}, {"r": "leg", "q": "The extensor hallucis longus is responsible for the following actions EXCEPT:", "o": ["Dorsiflexion of the ankle joint", "Extension of all joints of the big toe", "Plantarflexion of the ankle joint", "Inversion of the foot"], "a": 2}, {"r": "leg", "q": "The lateral compartment of the leg contains which of the following muscles?", "o": ["Gastrocnemius and soleus", "Tibialis posterior and flexor hallucis longus", "Peroneus longus and peroneus brevis", "Extensor digitorum longus and peroneus tertius"], "a": 2}, {"r": "leg", "q": "The superficial peroneal nerve supplies:", "o": ["Tibialis anterior", "Peroneus longus and peroneus brevis", "Extensor hallucis longus", "Flexor hallucis longus"], "a": 1}, {"r": "leg", "q": "The retinacula around the ankle serve the primary purpose of:", "o": ["Enhancing blood flow", "Retaining tendons in place", "Providing sensory innervation", "Supporting ligament function"], "a": 1}, {"r": "leg", "q": "The Y-shaped retinaculum on the dorsum of the foot is the:", "o": ["Flexor retinaculum", "Superior peroneal retinaculum", "Inferior extensor retinaculum", "Inferior peroneal retinaculum"], "a": 2}, {"r": "leg", "q": "Which of the following muscles is NOT part of the posterior compartment of the leg?", "o": ["Gastrocnemius", "Soleus", "Extensor digitorum longus", "Tibialis posterior"], "a": 2}, {"r": "leg", "q": "The posterior tibial artery ends by dividing into:", "o": ["Anterior and posterior tibial arteries", "Medial and lateral plantar arteries", "Dorsalis pedis and arcuate arteries", "Fibular and calcaneal arteries"], "a": 1}, {"r": "leg", "q": "The peroneal artery is a branch of the:", "o": ["Posterior tibial artery", "Anterior tibial artery", "Femoral artery", "Dorsalis pedis artery"], "a": 0}, {"r": "leg", "q": "The flexor retinaculum is attached to all of the following EXCEPT:", "o": ["The medial malleolus", "The medial border of the calcaneus", "The lateral malleolus", "The posterior surface of the calcaneus"], "a": 2}, {"r": "leg", "q": "Which structure lies most medially beneath the flexor retinaculum?", "o": ["Tibialis posterior", "Flexor hallucis longus", "Posterior tibial artery", "Flexor digitorum longus"], "a": 0}, {"r": "leg", "q": "The tibialis posterior muscle is inserted into:", "o": ["The navicular bone and other tarsals except the talus", "The talus", "The base of the first metatarsal", "The medial cuneiform"], "a": 0}, {"r": "leg", "q": "The main action of the flexor hallucis longus is:", "o": ["Dorsiflexion of the foot", "Extension of the big toe", "Flexion of the big toe", "Eversion of the foot"], "a": 2}, {"r": "leg", "q": "Which of the following is the primary evertor of the foot?", "o": ["Tibialis anterior", "Peroneus longus", "Flexor hallucis longus", "Extensor digitorum longus"], "a": 1}, {"r": "leg", "q": "The Achilles tendon is formed by the fusion of the tendons of:", "o": ["Gastrocnemius and soleus", "Tibialis posterior and flexor digitorum longus", "Peroneus longus and brevis", "Extensor hallucis longus and tibialis anterior"], "a": 0}, {"r": "leg", "q": "The superficial peroneal nerve supplies which of the following muscles?", "o": ["Tibialis anterior", "Peroneus longus and peroneus brevis", "Extensor hallucis longus", "Gastrocnemius"], "a": 1}, {"r": "leg", "q": "Which muscle initiates unlocking of the knee joint?", "o": ["Popliteus", "Gastrocnemius", "Soleus", "Quadriceps femoris"], "a": 0}, {"r": "foot", "q": "The plantar arch is formed by the anastomosis of which arteries?", "o": ["Medial and lateral plantar arteries", "Lateral plantar artery and dorsalis pedis artery", "Anterior and posterior tibial arteries", "Peroneal and posterior tibial arteries"], "a": 1}, {"r": "foot", "q": "The medial plantar nerve supplies which of the following muscles?", "o": ["Flexor digitorum brevis", "Quadratus plantae", "Adductor hallucis", "Flexor digiti minimi brevis"], "a": 0}, {"r": "foot", "q": "The primary function of the plantar aponeurosis is to:", "o": ["Support the medial arch of the foot", "Protect the nerves and vessels of the sole", "Facilitate extension of the toes", "Provide insertion for the flexor tendons answers c d a b a a b d d d a c b a d b b d c c a b b a c a c a b a b b a d b a a a d b b b b c c b d a c a d a a a b a b b d d c b a a a b a c a d b d d a a d d c b a a a c a c a c b b c a b a a c b b b c c c a d d"], "a": 0}, {"r": "foot", "q": "The tibialis anterior muscle is inserted into:", "o": ["The base of the first metatarsal and medial cuneiform", "The tuberosity of the navicular bone", "The base of the fifth metatarsal", "The calcaneus"], "a": 0}, {"r": "foot", "q": "The medial plantar artery supplies blood to:", "o": ["The lateral side of the sole", "The medial side of the sole", "The entire dorsum of the foot", "The deep muscles of the posterior leg"], "a": 1}, {"r": "foot", "q": "The plantar aponeurosis is:", "o": ["A muscle in the sole", "A thickening of deep fascia in the sole", "A ligament connecting the calcaneus to the toes", "A tendon for the flexor muscles of the sole"], "a": 1}, {"r": "foot", "q": "The main function of the longitudinal arches of the foot is to:", "o": ["Provide stability during standing", "Facilitate movement on uneven surfaces", "Act as shock absorbers", "All of the above"], "a": 3}, {"r": "foot", "q": "Pes cavus is characterized by:", "o": ["A flat foot", "A high-arched foot", "Normal arches", "Collapsed transverse arch"], "a": 1}, {"r": "foot", "q": "The plantar arch is formed by the anastomosis of:", "o": ["Medial and lateral plantar arteries", "Lateral plantar artery and dorsalis pedis artery", "Anterior and posterior tibial arteries", "Peroneal and posterior tibial arteries"], "a": 1}, {"r": "foot", "q": "The primary stabilizer of the medial arch of the foot is:", "o": ["Plantar aponeurosis", "Tibialis anterior", "Tibialis posterior", "Flexor digitorum longus"], "a": 2}, {"r": "foot", "q": "The talocrural joint is responsible for:", "o": ["Eversion and inversion", "Dorsiflexion and plantarflexion", "Flexion and extension of the toes", "Abduction and adduction of the foot"], "a": 1}, {"r": "foot", "q": "The deep peroneal nerve supplies sensation to which area?", "o": ["The lateral aspect of the foot", "The web space between the first and second toes", "The plantar surface of the foot", "The posterior calf"], "a": 1}, {"r": "nerves", "q": "The common peroneal nerve divides into which terminal branches?", "o": ["Tibial and saphenous nerves", "Medial and lateral plantar nerves", "Deep and superficial peroneal nerves", "Anterior and posterior tibial nerves"], "a": 2}, {"r": "nerves", "q": "The femoral nerve originates from:", "o": ["L4, L5, S1", "L2, L3, L4", "L1, L2, L3", "L3, L4, L5"], "a": 1}, {"r": "nerves", "q": "The primary motor loss after femoral nerve injury is:", "o": ["Loss of hip abduction", "Loss of knee extension", "Loss of foot dorsiflexion", "Loss of hip flexion"], "a": 1}, {"r": "nerves", "q": "The sciatic nerve divides into:", "o": ["Femoral and obturator nerves", "Tibial and common peroneal nerves", "Superior and inferior gluteal nerves", "Lateral and medial plantar nerves"], "a": 1}, {"r": "nerves", "q": "The femoral nerve originates from which spinal nerves?", "o": ["L2, L3, L4", "L3, L4, L5", "L1, L2, L3", "L4, L5, S1"], "a": 0}, {"r": "nerves", "q": "What is the primary motor loss associated with femoral nerve injury?", "o": ["Loss of hip abduction", "Loss of knee extension", "Loss of foot dorsiflexion", "Loss of hip flexion"], "a": 1}, {"r": "nerves", "q": "The saphenous nerve is a branch of which nerve?", "o": ["Sciatic nerve", "Femoral nerve", "Obturator nerve", "Tibial nerve"], "a": 1}, {"r": "nerves", "q": "The lateral plantar nerve is a terminal branch of which nerve?", "o": ["Femoral nerve", "Tibial nerve", "Sciatic nerve", "Obturator nerve"], "a": 1}, {"r": "nerves", "q": "The tibial nerve divides into which two terminal branches?", "o": ["Medial and lateral plantar nerves", "Common peroneal and superficial peroneal nerves", "Saphenous and sural nerves", "Anterior and posterior tibial nerves"], "a": 0}, {"r": "nerves", "q": "Which nerve is responsible for sensation in the medial aspect of the thigh?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 0}, {"r": "nerves", "q": "The femoral nerve arises from which spinal nerve roots?", "o": ["L2-L4", "L4-S3", "S1-S3", "T12-L2"], "a": 0}, {"r": "nerves", "q": "The sciatic nerve branches into which two main nerves in the thigh?", "o": ["Tibial and common fibular (peroneal) nerves", "Femoral and obturator nerves", "Femoral and tibial nerves", "Tibial and obturator nerves"], "a": 0}, {"r": "nerves", "q": "Which nerve passes through the obturator foramen?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 1}, {"r": "nerves", "q": "Which nerve is responsible for the sensation of the anterior thigh?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 0}, {"r": "nerves", "q": "Which nerve supplies sensation to the skin over the anterior and medial aspects of the thigh, knee, and leg?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Saphenous nerve"], "a": 3}, {"r": "nerves", "q": "The saphenous nerve is a branch of which nerve?", "o": ["Femoral nerve", "Obturator nerve", "Sciatic nerve", "Tibial nerve"], "a": 0}, {"r": "nerves", "q": "Which nerve roots contribute to the formation of the femoral nerve?", "o": ["L2, L3, L4", "L3, L4, L5", "L4, L5, S1", "L2, L3, L5"], "a": 0}, {"r": "nerves", "q": "What is the main function of the femoral nerve?", "o": ["Sensory innervation to the anterior thigh and knee", "Motor innervation to the anterior thigh muscles", "Sensory innervation to the posterior thigh and leg", "Motor innervation to the posterior thigh muscles"], "a": 1}, {"r": "nerves", "q": "Damage to the femoral nerve can result in weakness of which movement?", "o": ["Hip extension", "Hip abduction", "Knee flexion", "Knee extension"], "a": 3}, {"r": "nerves", "q": "Which nerve branch arises from the femoral nerve to provide sensory innervation to the skin over the medial aspect of the leg and foot?", "o": ["Ilioinguinal nerve", "Genitofemoral nerve", "Saphenous nerve", "Obturator nerve"], "a": 2}, {"r": "joints", "q": "What type of joint is the hip joint?", "o": ["Hinge joint", "Ball and socket joint", "Saddle joint", "Pivot joint"], "a": 1}, {"r": "joints", "q": "The acetabular labrum is primarily composed of what type of tissue?", "o": ["Hyaline cartilage", "Elastic cartilage", "Fibrocartilage", "Dense connective tissue"], "a": 2}, {"r": "joints", "q": "The iliofemoral ligament primarily prevents which movement at the hip joint?", "o": ["Flexion", "Hyperextension", "Abduction", "Lateral rotation"], "a": 1}, {"r": "joints", "q": "The popliteus muscle performs which primary action?", "o": ["Flexion of the knee", "Lateral rotation of the tibia", "Unlocking the knee joint", "Extension of the knee"], "a": 2}, {"r": "joints", "q": "The lateral collateral ligament (LCL) of the knee primarily resists which movement?", "o": ["Varus stress", "Valgus stress", "Anterior translation of the tibia", "Posterior translation of the tibia"], "a": 0}, {"r": "joints", "q": "The medial meniscus of the knee is attached to:", "o": ["The fibular collateral ligament", "The tibial collateral ligament", "The anterior cruciate ligament", "The patellar tendon"], "a": 1}, {"r": "joints", "q": "The main function of the anterior cruciate ligament (ACL) is to prevent:", "o": ["Hyperextension of the knee", "Forward displacement of the tibia", "Backward displacement of the femur", "Lateral rotation of the femur"], "a": 1}, {"r": "joints", "q": "The fibular collateral ligament is separated from the lateral meniscus by:", "o": ["The patellar tendon", "The iliotibial tract", "The popliteus tendon", "The biceps femoris tendon"], "a": 2}, {"r": "joints", "q": "Which of the following ligaments prevents over-inversion of the foot?", "o": ["Deltoid ligament", "Anterior talofibular ligament", "Calcaneofibular ligament", "Spring ligament"], "a": 1}, {"r": "joints", "q": "What is the function of the iliofemoral ligament in the hip joint?", "o": ["Prevents hyperextension", "Allows medial rotation", "Facilitates abduction", "Restricts adduction"], "a": 0}, {"r": "joints", "q": "The anterior cruciate ligament (ACL) prevents which movement?", "o": ["Posterior displacement of the tibia", "Anterior displacement of the tibia", "Medial rotation of the femur", "Hyperextension of the knee"], "a": 1}, {"r": "joints", "q": "The medial collateral ligament (MCL) of the knee is attached to which structure?", "o": ["Lateral meniscus", "Medial meniscus", "Anterior cruciate ligament", "Patellar tendon"], "a": 1}, {"r": "joints", "q": "Which ligament provides medial support to the ankle joint?", "o": ["Calcaneofibular ligament", "Deltoid ligament", "Anterior talofibular ligament", "Posterior talofibular ligament"], "a": 1}, {"r": "joints", "q": "What type of joint is the hip joint?", "o": ["Hinge joint", "Ball and socket joint", "Saddle joint", "Pivot joint"], "a": 1}, {"r": "joints", "q": "The locking mechanism of the knee involves which movement?", "o": ["Lateral rotation of the tibia", "Medial rotation of the femur", "Hyperextension of the knee", "Flexion of the knee"], "a": 1}, {"r": "joints", "q": "The acetabular labrum is composed of what type of tissue?", "o": ["Fibrocartilage", "Elastic cartilage", "Hyaline cartilage", "Dense connective tissue"], "a": 0}, {"r": "joints", "q": "Which part of the femur articulates with the tibia to form the knee joint?", "o": ["Head", "Greater trochanter", "Medial and lateral condyles", "Lesser trochanter"], "a": 2}, {"r": "joints", "q": "Which ligament prevents excessive anterior translation of the tibia on the femur?", "o": ["Anterior cruciate ligament (ACL)", "Posterior cruciate ligament (PCL)", "Medial collateral ligament (MCL)", "Lateral collateral ligament (LCL)"], "a": 0}, {"r": "joints", "q": "Which ligament attaches the head of the femur to the acetabulum?", "o": ["Iliofemoral ligament", "Pubofemoral ligament", "Ligamentum teres", "Ischiofemoral ligament"], "a": 0}];
 const L="ABCDE";
 const app=document.getElementById('app');
-let set=[],idx=0,ans=[],locked=[],mode='menu';
+let set=[],idx=0,ans=[],locked=[],order='orig';
 const hap=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const byR=r=>Q.filter(q=>q.r===r);
+const SV='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const I={
+back:'<svg viewBox="0 0 24 24" width="18" height="18" '+SV+' stroke-width="2.3"><path d="M15 5l-7 7 7 7"/></svg>',
+chev:'<svg class="chev" viewBox="0 0 24 24" width="16" height="16" '+SV+' stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>',
+arrow:'<svg viewBox="0 0 24 24" width="18" height="18" '+SV+' stroke-width="2.3"><path d="M4 12h14M12 6l6 6-6 6"/></svg>',
+check:'<svg viewBox="0 0 24 24" width="17" height="17" '+SV+' stroke-width="3"><path d="M5 13l4 4 10-11"/></svg>',
+cross:'<svg viewBox="0 0 24 24" width="16" height="16" '+SV+' stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
 
 function menu(){
-  mode='menu';
-  let h='<div class="lbl">Pick a region</div><div class="grid">';
-  REGIONS.forEach(r=>{
-    h+=`<div class="card" style="--h:${r.hue}" data-r="${r.id}"><div class="nm"><span class="dot"></span>${esc(r.name)}</div><div class="ct">${r.n} question${r.n>1?'s':''}</div></div>`;
+  const rows=REGIONS.map((r,i)=>
+    `<button class="row" style="--h:${r.hue};--d:${i*26}ms" data-r="${r.id}">
+       <span class="nm">${esc(r.name)}</span><span class="ct">${r.n}</span>${I.chev}
+     </button>`).join('');
+  app.innerHTML=
+   `<header><h1>Lower Limb MCQ</h1><div class="by">by 𝐘𝐚𝐡𝐢𝐚</div></header>
+    <div class="sec"><span>Regions</span></div>
+    <button class="hero" id="all">
+      <span class="heroTx"><span class="heroT">All regions</span><span class="heroS">${Q.length} questions</span></span>
+      <span class="heroGo">${I.arrow}</span>
+    </button>
+    <div class="list">${rows}</div>
+    <div class="sec"><span>Order</span></div>
+    <div class="seg" id="seg" data-on="${order}"><span class="ind"></span>
+      <button data-o="orig" class="${order==='orig'?'on':''}">Original</button>
+      <button data-o="rand" class="${order==='rand'?'on':''}">Shuffle</button>
+    </div>
+    <footer>by 𝐘𝐚𝐡𝐢𝐚</footer>`;
+  document.querySelector('.wrap').classList.remove('focus');
+  app.querySelectorAll('.row').forEach(el=>el.onclick=()=>{hap(8);start(el.dataset.r,order)});
+  document.getElementById('all').onclick=()=>{hap(10);start('all',order)};
+  const seg=document.getElementById('seg');
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    order=b.dataset.o;hap(6);seg.dataset.on=order;
+    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   });
-  h+=`<div class="card all" style="--h:#38bdf8" data-r="all"><div class="nm"><span class="dot"></span>All regions</div><div class="ct">${Q.length} questions</div></div></div>`;
-  h+=`<div class="lbl">Order</div><div class="pills"><div class="pill on" data-o="orig">Original</div><div class="pill" data-o="rand">Shuffle</div></div>`;
-  app.innerHTML=h;
-  let order='orig';
-  app.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{
-    order=p.dataset.o;
-    app.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p));
-  });
-  app.querySelectorAll('.card').forEach(c=>c.onclick=()=>{hap(10);start(c.dataset.r,order)});
+  window.scrollTo({top:0});
 }
 
-function start(r,order){
+function start(r,o){
   set = r==='all' ? Q.slice() : byR(r);
-  if(order==='rand') for(let i=set.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[set[i],set[j]]=[set[j],set[i]];}
-  idx=0;ans=[];locked=[];mode='quiz';render();
+  if(o==='rand') for(let i=set.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[set[i],set[j]]=[set[j],set[i]];}
+  idx=0;ans=[];locked=[];
+  render();
+  window.scrollTo({top:0});
+}
+
+function centerCard(){
+  const w=document.querySelector('.qwrap'),c=document.getElementById('qc');
+  if(!w||!c) return;
+  w.style.paddingTop='0px';
+  const pad=(w.clientHeight-c.offsetHeight)/2;
+  w.style.paddingTop=Math.max(2,Math.round(pad))+'px';
 }
 
 function render(){
   const q=set[idx];
   const rn=(REGIONS.find(r=>r.id===q.r)||{}).name||'';
-  let h=`<div class="bar"><div class="barin"><button class="back" id="bk">&#8592;</button>
-   <div class="ti">${esc(rn)}</div><div class="track"><div class="fill" id="f"></div></div>
-   <div class="cnt" id="c">${idx+1}/${set.length}</div></div></div>`;
-  h+=`<div class="qcard glass" id="qc"><div class="qtag">Question ${idx+1}</div>
-   <p class="qtext">${esc(q.q)}</p>`;
-  q.o.forEach((o,j)=>{ h+=`<div class="o" data-j="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></div>`; });
-  h+=`<div class="fb" id="fb"></div></div>`;
-  h+=`<div class="dock"><button id="nx">Next</button></div>`;
-  app.innerHTML=h;
-  document.getElementById('f').style.width=((idx)/set.length*100)+'%';
+  const opts=q.o.map((o,j)=>
+    `<button class="o" data-j="${j}" style="--d:${70+j*42}ms"><span class="l">${L[j]}</span><span class="t">${esc(o)}</span><span class="mk"></span></button>`
+  ).join('');
+  app.innerHTML=
+   `<div class="pbar"><i id="pf" style="width:${(idx/set.length*100).toFixed(2)}%"></i></div>
+    <div class="top">
+      <button class="ic" id="bk" aria-label="Back to regions">${I.back}</button>
+      <div class="tn">${esc(rn)}</div>
+      <div class="tc"><b>${idx+1}</b>/${set.length}</div>
+    </div>
+    <div class="qwrap"><div class="qcard" id="qc">
+      <div class="eyebrow">Question ${idx+1}</div>
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${opts}</div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+    </div></div>
+    <div class="dock" id="dock"><button id="nx"><span id="nxt">Next</span>${I.arrow}</button></div>`;
+  document.querySelector('.wrap').classList.add('focus');
   document.getElementById('bk').onclick=()=>{hap(6);menu()};
-  const qc=document.getElementById('qc');
-  qc.querySelectorAll('.o').forEach(el=>el.onclick=()=>pick(+el.dataset.j));
   document.getElementById('nx').onclick=next;
-  if(ans[idx]!==undefined) reveal(ans[idx]);
+  app.querySelectorAll('.o').forEach(el=>el.onclick=()=>pick(+el.dataset.j));
+  centerCard();
+  if(ans[idx]!==undefined) reveal(ans[idx],true);
 }
 
 function pick(j){
   if(locked[idx]) return;
-  hap(9);
-  ans[idx]=j;reveal(j);
+  hap(8);ans[idx]=j;reveal(j,false);
 }
-function reveal(j){
+
+function reveal(j,instant){
   locked[idx]=true;
-  const q=set[idx],qc=document.getElementById('qc');
+  const q=set[idx],qc=document.getElementById('qc'),fb=document.getElementById('fb');
   qc.classList.add('locked');
   qc.querySelectorAll('.o').forEach((el,k)=>{
-    el.classList.remove('sel');
-    if(k===q.a) el.classList.add('ok');
-    else if(k===j) el.classList.add('bad');
+    if(k===q.a){el.classList.add('ok');el.querySelector('.mk').innerHTML=I.check;
+      if(!instant) el.classList.add('pop');}
+    else if(k===j){el.classList.add('bad');el.querySelector('.mk').innerHTML=I.cross;
+      if(!instant) el.classList.add('sh');}
+    else el.classList.add('dim');
   });
-  const fb=document.getElementById('fb');
-  fb.classList.add('show');
-  fb.innerHTML = j===q.a ? `<b class="g">Correct</b>` :
-    `<b class="r">Correct answer: ${L[q.a]}</b> &middot; ${esc(q.o[q.a])}`;
-  const btn=document.getElementById('nx');
-  btn.textContent = idx===set.length-1 ? 'See score' : 'Next';
+  const good=j===q.a;
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML = good
+    ? `<span class="fi">✓</span><span class="ft"><b>Correct</b></span>`
+    : `<span class="fi">✕</span><span class="ft"><b>Correct answer</b><span>${L[q.a]} · ${esc(q.o[q.a])}</span></span>`;
+  document.getElementById('nxt').textContent = idx===set.length-1 ? 'See score' : 'Next';
+  document.getElementById('dock').classList.add('up');
+  document.getElementById('pf').style.width=(((idx+1)/set.length)*100).toFixed(2)+'%';
+  if(!instant){
+    hap(good?[0,16]:[0,20,46,22]);
+    setTimeout(()=>{
+      const r=fb.getBoundingClientRect(),lim=window.innerHeight-118;
+      if(r.bottom>lim) window.scrollBy({top:r.bottom-lim+10,behavior:'smooth'});
+    },260);
+  }
 }
+
 function next(){
   hap(7);
   if(ans[idx]===undefined) return;
@@ -183,27 +354,45 @@ function next(){
 }
 
 function results(){
-  mode='res';
   const right=set.filter((q,i)=>ans[i]===q.a).length;
   const pct=Math.round(right/set.length*100);
-  let h=`<div class="score glass"><div class="big">${right}/${set.length}</div>
-   <div class="sub">${pct}% correct &middot; ${set.length-right} to review</div></div>`;
+  const C=2*Math.PI*66;
   const wrong=set.map((q,i)=>({q,i})).filter(x=>ans[x.i]!==x.q.a);
+  const off=(C*(1-pct/100)).toFixed(1);
+  let h=`<div class="pbar"><i style="width:100%"></i></div>
+   <div class="score">
+     <div class="ringwrap">
+       <svg class="ring" viewBox="0 0 176 176" aria-hidden="true">
+         <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+           <stop offset="0" stop-color="#4f8dff"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
+         </linearGradient></defs>
+         <circle class="tk" cx="88" cy="88" r="66"/>
+         <circle class="pg" cx="88" cy="88" r="66" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${off};--c:${C.toFixed(1)};--o:${off}"/>
+       </svg>
+       <div class="sc"><div class="pct">${pct}<em>%</em></div><div class="frac">${right} / ${set.length}</div></div>
+     </div>
+     <div class="verdict">${set.length-right===0?'Every answer correct':(set.length-right)+' to review'}</div>
+   </div>`;
   if(wrong.length){
-    h+=`<div class="miss"><h3>Missed (${wrong.length})</h3>`;
-    wrong.forEach(({q,i})=>{
-      h+=`<div class="mitem glass"><div class="mq">${esc(q.q)}</div>
-      <div class="ma">&#10003; ${L[q.a]}. ${esc(q.o[q.a])}</div>
-      ${ans[i]!==undefined?`<div class="my">&#10007; ${L[ans[i]]}. ${esc(q.o[ans[i]])}</div>`:'<div class="my">skipped</div>'}</div>`;
-    });
-    h+='</div>';
+    h+=`<div class="miss">`+wrong.map(({q,i},k)=>
+      `<div class="mitem" style="--d:${k*45}ms">
+         <div class="mq">${esc(q.q)}</div>
+         <div class="ans good"><i>✓</i><span>${L[q.a]}. ${esc(q.o[q.a])}</span></div>
+         ${ans[i]!==undefined?`<div class="ans bad"><i>✕</i><span>${L[ans[i]]}. ${esc(q.o[ans[i]])}</span></div>`
+                            :`<div class="ans bad"><i>✕</i><span>Skipped</span></div>`}
+       </div>`).join('')+`</div>`;
   }
-  h+=`<div class="dock"><button id="again">Back to regions</button></div>`;
+  h+=`<div class="dock" id="dock"><button id="again">Back to regions</button></div>`;
   app.innerHTML=h;
+  document.querySelector('.wrap').classList.remove('focus');
   document.getElementById('again').onclick=()=>{hap(6);menu()};
-  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{const d=document.getElementById('dock');if(d)d.classList.add('up')},80);
+  window.scrollTo({top:0});
 }
-document.addEventListener('pointerdown',e=>{if(e.target.closest('.card,.pill,.o,button'))hap(6)},{passive:true});
+
+window.addEventListener('resize',()=>{
+  if(document.getElementById('qc')&&!locked[idx]) centerCard();
+});
 menu();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
